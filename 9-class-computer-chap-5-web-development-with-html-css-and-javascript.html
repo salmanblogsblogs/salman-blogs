@@ -2258,7 +2258,7 @@ add(10, 20);</code></pre>
     </div>
   </div>
 
-  <!-- <div class="mcq-item" data-answer="c">
+  <div class="mcq-item" data-answer="c">
     <div class="mcq-question">6. Back-end development mainly deals with:</div>
     <div class="mcq-options">
       <button>a. Page colors</button>
@@ -2606,7 +2606,7 @@ add(10, 20);</code></pre>
       <button>c. A web browser</button>
       <button>d. A reusable block of code designed to perform a task</button>
     </div>
-  </div> -->
+  </div>
 
 </section>
 
@@ -3320,6 +3320,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const nameBox = document.getElementById("username");
     const resultCard = document.getElementById("resultCard");
     const studentPicture = document.getElementById("studentPicture");
+/* =========================
+CLICK PROFILE IMAGE TO UPLOAD
+========================= */
+
+studentPicture.style.cursor = "pointer";
+
+studentPicture.addEventListener("click", function () {
+    imageUpload.click();
+});
+
     const imageUpload = document.getElementById("studentImageUpload");
 
     const sharePopup = document.getElementById("sharePopup");
