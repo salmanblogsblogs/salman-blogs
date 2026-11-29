@@ -2258,7 +2258,7 @@ add(10, 20);</code></pre>
     </div>
   </div>
 
-  <div class="mcq-item" data-answer="c">
+  <!-- <div class="mcq-item" data-answer="c">
     <div class="mcq-question">6. Back-end development mainly deals with:</div>
     <div class="mcq-options">
       <button>a. Page colors</button>
@@ -2606,26 +2606,138 @@ add(10, 20);</code></pre>
       <button>c. A web browser</button>
       <button>d. A reusable block of code designed to perform a task</button>
     </div>
-  </div>
+  </div> -->
 
 </section>
+
+<!-- RESULT CARD -->
+<div id="resultCard" class="result-card" style="display:none;">
+
+    <div class="result-top">
+        <div class="brand-logo">
+            <span>Salman</span> <b>Blogs</b>
+        </div>
+        <p>COMPUTER SCIENCE • ONLINE TEST</p>
+    </div>
+
+    <div class="result-label">TEST RESULT</div>
+
+    <div class="student-profile">
+        <div class="profile-frame">
+            <img id="studentPicture" alt="Student Picture">
+        </div>
+
+        <h2 id="studentName">Student Name</h2>
+        <p class="student-label">TEST PARTICIPANT</p>
+    </div>
+
+    <div class="score-section">
+        <p class="score-label">TOTAL SCORE</p>
+        <h1>
+            <span id="studentScore">0 / 0</span>
+        </h1>
+
+        <div class="score-line"></div>
+
+        <div class="score-stats">
+
+            <div class="stat-box">
+                <span id="studentPercentage">0%</span>
+                <small>PERCENTAGE</small>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat-box">
+                <span id="studentStatus">-</span>
+                <small>PERFORMANCE</small>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="result-message">
+        <span>★</span> Keep Learning, Keep Growing!
+    </div>
+
+    <div class="result-bottom">
+        <span>www.salmanblogs.com</span>
+        <span>POWERED BY SALMAN BLOGS</span>
+    </div>
+
+    <!-- Only visible on webpage, excluded from image -->
+    <button type="button" id="uploadPictureBtn"
+            data-html2canvas-ignore="true">
+        Change Profile Picture
+    </button>
+
+</div>
+
+
+<!-- IMAGE UPLOAD -->
+<input type="file" id="studentImageUpload"
+       accept="image/*" hidden>
+
+
+<!-- SHARE BUTTON -->
+<div id="resultShareSection" style="display:none;">
+
+    <button type="button" id="shareArticleBtn">
+        Share Your Result
+    </button>
+
+    <button type="button" id="downloadResultBtn">
+        Download Result PNG
+    </button>
+
+</div>
+
+
+<!-- SHARE POPUP -->
+<div class="share-popup" id="sharePopup">
+
+    <div class="share-content">
+
+        <button type="button" id="closeShare"
+                class="close-share">&times;</button>
+
+        <h3>Share Your Achievement</h3>
+        <p>Share your result card with friends!</p>
+
+        <button type="button" id="shareImageBtn"
+                class="share-image-btn">
+            Share Result Image
+        </button>
+
+        <div class="share-options">
+
+            <button type="button" id="whatsappShare"
+                    class="whatsapp">WhatsApp</button>
+
+            <button type="button" id="facebookShare"
+                    class="facebook">Facebook</button>
+
+            <button type="button" id="twitterShare"
+                    class="twitter">X / Twitter</button>
+
+            <button type="button" id="instagramShare"
+                    class="instagram">Instagram</button>
+
+            <button type="button" id="emailShare"
+                    class="email">Email</button>
+
+        </div>
+
+        <p id="copyMessage"></p>
+
+    </div>
+
+</div>
 
 <div class="result-box">
   <button id="showResult">Show Result</button>
   <p id="resultText"></p>
 </div>
-
-
-      <!-- <ul>
-      <li><a href="9-class-chap-10-lecture-2.html">Previous</a></li>
-      <li><a href="9-class-chap-10-lecture-2.html">Next</a></li>
-      </ul> -->
-      <!-- <h2>Related Posts</h2>
-      <ul>
-        <li><a href="Top-10-Programming-Languages-in-2025.html">Top 10 Programming Languages in 2025</a></li>
-        <li><a href="how-ai-will-replace-and-create-jobs-by-2030.html">How AI Will Replace and Create Jobs by 2030</a></li>
-        <li><a href="Best-Online-Courses-for-High-Paying-Jobs.html">Best Online Courses for High-Paying Jobs in 2025</a></li>
-      </ul> -->
       
 
 <h2 id="faqs">FAQs</h2>
@@ -3193,89 +3305,508 @@ add(10, 20);</code></pre>
     
 </script>
 
-<!-- JS FOR MCQs TESTING. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 <script>
-let score = 0;
 
-// Select only interactive MCQs (those with data-answer)
-const mcqs = document.querySelectorAll(".mcq-item[data-answer]");
-const totalQuestions = mcqs.length;
+document.addEventListener("DOMContentLoaded", function () {
 
-// Object to track answers
-const answers = {};
+    let score = 0;
 
-// Add click listeners to each MCQ
-mcqs.forEach((item, index) => {
-  const correctAnswer = item.getAttribute("data-answer");
+    const mcqs = document.querySelectorAll(".mcq-item[data-answer]");
+    const totalQuestions = mcqs.length;
+    const answers = {};
 
-  item.querySelectorAll(".mcq-options button").forEach(button => {
-    button.addEventListener("click", () => {
+    const nameBox = document.getElementById("username");
+    const resultCard = document.getElementById("resultCard");
+    const studentPicture = document.getElementById("studentPicture");
+    const imageUpload = document.getElementById("studentImageUpload");
 
-      // Prevent multiple clicks
-      if (answers[index] !== undefined) return;
+    const sharePopup = document.getElementById("sharePopup");
+    const shareSection = document.getElementById("resultShareSection");
 
-      const selected = button.textContent.trim().charAt(0).toLowerCase();
+    let studentName = "";
+    let percentage = 0;
+    let status = "";
 
-      // Store answer
-      answers[index] = selected;
+    // Default dummy avatar
+    const defaultPicture =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+            <rect width="200" height="200" fill="#e8eff7"/>
+            <circle cx="100" cy="75" r="38" fill="#8ba2bb"/>
+            <path d="M25 200 Q30 125 100 125 Q170 125 175 200"
+                  fill="#8ba2bb"/>
+        </svg>`);
 
-      if (selected === correctAnswer) {
-        button.classList.add("correct");
-        score++;
-      } else {
-        button.classList.add("wrong");
+    studentPicture.src = defaultPicture;
 
-        // Highlight correct option
-        item.querySelectorAll("button").forEach(btn => {
-          if (btn.textContent.trim().charAt(0).toLowerCase() === correctAnswer) {
-            btn.classList.add("correct");
-          }
+
+    /* =========================
+       MCQ TESTING
+    ========================= */
+
+    mcqs.forEach((item, index) => {
+
+        const correctAnswer = item.getAttribute("data-answer");
+
+        item.querySelectorAll(".mcq-options button").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                if (answers[index] !== undefined) return;
+
+                const selected = button.textContent.trim()
+                    .charAt(0).toLowerCase();
+
+                answers[index] = selected;
+
+                if (selected === correctAnswer) {
+
+                    button.classList.add("correct");
+                    score++;
+
+                } else {
+
+                    button.classList.add("wrong");
+
+                    item.querySelectorAll("button").forEach(btn => {
+
+                        if (
+                            btn.textContent.trim()
+                                .charAt(0).toLowerCase() === correctAnswer
+                        ) {
+                            btn.classList.add("correct");
+                        }
+
+                    });
+
+                }
+
+                item.classList.remove("highlight-unanswered");
+
+            });
+
         });
-      }
 
-      // Remove highlight if MCQ was previously highlighted
-      item.classList.remove("highlight-unanswered");
     });
-  });
-});
 
-// Show result button
-document.getElementById("showResult").addEventListener("click", () => {
-  const nameBox = document.getElementById("username");
-  const name = nameBox.value.trim();
-  let hasUnanswered = false;
 
-  // Highlight empty name box
-  if (name === "") {
-    nameBox.classList.add("highlight-unanswered");
-    nameBox.focus();
-    return;
-  } else {
-    nameBox.classList.remove("highlight-unanswered");
-  }
+    /* =========================
+       SHOW RESULT
+    ========================= */
 
-  // Highlight unanswered MCQs
-  mcqs.forEach((item, index) => {
-    if (answers[index] === undefined) {
-      item.classList.add("highlight-unanswered");
-      hasUnanswered = true;
-    } else {
-      item.classList.remove("highlight-unanswered");
+    document.getElementById("showResult").addEventListener("click", function () {
+
+        studentName = nameBox.value.trim();
+
+        if (studentName === "") {
+
+            nameBox.classList.add("highlight-unanswered");
+            nameBox.focus();
+            return;
+
+        }
+
+        nameBox.classList.remove("highlight-unanswered");
+
+        let hasUnanswered = false;
+
+        mcqs.forEach((item, index) => {
+
+            if (answers[index] === undefined) {
+
+                item.classList.add("highlight-unanswered");
+                hasUnanswered = true;
+
+            } else {
+
+                item.classList.remove("highlight-unanswered");
+
+            }
+
+        });
+
+        if (hasUnanswered) {
+
+            const firstUnanswered = document.querySelector(
+                ".mcq-item.highlight-unanswered"
+            );
+
+            if (firstUnanswered) {
+                firstUnanswered.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+            return;
+
+        }
+
+
+        // Calculate score
+        percentage = totalQuestions > 0
+            ? ((score / totalQuestions) * 100).toFixed(1)
+            : 0;
+
+
+        // Performance
+        status = percentage >= 80
+            ? "Excellent"
+            : percentage >= 60
+            ? "Good"
+            : percentage >= 40
+            ? "Average"
+            : "Needs Improvement";
+
+
+        // Update result card
+        document.getElementById("studentName").textContent = studentName;
+
+        document.getElementById("studentScore").textContent =
+            score + " / " + totalQuestions;
+
+        document.getElementById("studentPercentage").textContent =
+            percentage + "%";
+
+        document.getElementById("studentStatus").textContent = status;
+
+
+        // Show default picture
+        studentPicture.src = defaultPicture;
+
+
+        // Display result card immediately
+        resultCard.style.display = "block";
+        shareSection.style.display = "block";
+
+        resultCard.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        // No automatic image upload window here.
+        // Students can upload a picture manually.
+
+
+    });
+
+
+    /* =========================
+       UPLOAD STUDENT PICTURE
+    ========================= */
+
+    imageUpload.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+
+            alert("Please select a valid image.");
+            this.value = "";
+            return;
+
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            studentPicture.src = event.target.result;
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+
+    /* =========================
+       CHANGE PICTURE MANUALLY
+    ========================= */
+
+    document.getElementById("uploadPictureBtn")
+        .addEventListener("click", function () {
+
+            imageUpload.click();
+
+        });
+
+
+    /* =========================
+       RESULT IMAGE GENERATOR
+    ========================= */
+
+    async function generateResultImage() {
+
+        if (typeof html2canvas === "undefined") {
+
+            alert("Image generator is not loaded. Please refresh the page.");
+            return null;
+
+        }
+
+        try {
+
+            // Wait for profile picture to load
+            if (!studentPicture.complete) {
+
+                await new Promise(resolve => {
+
+                    studentPicture.onload = resolve;
+                    studentPicture.onerror = resolve;
+
+                });
+
+            }
+
+            const canvas = await html2canvas(resultCard, {
+
+                scale: 3,
+                backgroundColor: "#ffffff",
+                useCORS: true,
+                logging: false,
+                allowTaint: false
+
+            });
+
+            return await new Promise(resolve => {
+
+                canvas.toBlob(function (blob) {
+
+                    resolve(blob);
+
+                }, "image/png");
+
+            });
+
+        } catch (error) {
+
+            console.error("Image generation error:", error);
+
+            alert("Unable to generate result image. Please try again.");
+
+            return null;
+
+        }
+
     }
-  });
 
-  if (hasUnanswered) {
-    // Scroll to first unanswered MCQ
-    document.querySelector(".mcq-item.highlight-unanswered").scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
 
-  // Show result
-  document.getElementById("resultText").innerHTML =
-    `Name: <strong>${name}</strong><br>Marks: <strong>${score} / ${totalQuestions}</strong>`;
+    /* =========================
+       DOWNLOAD RESULT IMAGE
+    ========================= */
+
+    async function downloadResultImage() {
+
+        const blob = await generateResultImage();
+
+        if (!blob) return;
+
+        const imageURL = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = imageURL;
+        link.download = "Salman-Blogs-Student-Result.png";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(imageURL), 1000);
+
+    }
+
+
+    document.getElementById("downloadResultBtn")
+        .addEventListener("click", downloadResultImage);
+
+
+    /* =========================
+       RESULT SHARE TEXT
+    ========================= */
+
+    function getResultText() {
+
+        return (
+            "I completed a Computer Science Test at Salman Blogs!\n\n" +
+            "Student: " + studentName + "\n" +
+            "Marks: " + score + " / " + totalQuestions + "\n" +
+            "Percentage: " + percentage + "%\n" +
+            "Performance: " + status + "\n\n" +
+            "Visit Salman Blogs: https://salmanblogs.com"
+        );
+
+    }
+
+
+    /* =========================
+       SHARE RESULT IMAGE
+    ========================= */
+
+    async function shareResultImage() {
+
+        const blob = await generateResultImage();
+
+        if (!blob) return;
+
+        const file = new File(
+            [blob],
+            "Salman-Blogs-Result.png",
+            { type: "image/png" }
+        );
+
+        // Share actual result image
+        if (
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({ files: [file] })
+        ) {
+
+            try {
+
+                await navigator.share({
+
+                    files: [file],
+                    title: "My Computer Science Test Result",
+                    text: getResultText()
+
+                });
+
+            } catch (error) {
+
+                if (error.name !== "AbortError") {
+
+                    console.error("Sharing error:", error);
+
+                    alert("Unable to share the image. Please try again.");
+
+                }
+
+            }
+
+        } else {
+
+            // Fallback for unsupported browsers
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "Salman-Blogs-Result.png";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            alert(
+                "Your result image has been downloaded. " +
+                "You can now share it using your preferred app."
+            );
+
+        }
+
+    }
+
+
+    /* =========================
+       MAIN SHARE IMAGE BUTTON
+    ========================= */
+
+    document.getElementById("shareImageBtn")
+        .addEventListener("click", shareResultImage);
+
+
+    /* =========================
+       OPEN SHARE POPUP
+    ========================= */
+
+    document.getElementById("shareArticleBtn")
+        .addEventListener("click", function () {
+
+            sharePopup.classList.add("active");
+
+        });
+
+
+    /* =========================
+       CLOSE SHARE POPUP
+    ========================= */
+
+    document.getElementById("closeShare")
+        .addEventListener("click", function () {
+
+            sharePopup.classList.remove("active");
+
+        });
+
+
+    sharePopup.addEventListener("click", function (event) {
+
+        if (event.target === sharePopup) {
+
+            sharePopup.classList.remove("active");
+
+        }
+
+    });
+
+
+    /* =========================
+       WHATSAPP
+    ========================= */
+
+    document.getElementById("whatsappShare")
+        .addEventListener("click", shareResultImage);
+
+
+    /* =========================
+       FACEBOOK
+    ========================= */
+
+    document.getElementById("facebookShare")
+        .addEventListener("click", shareResultImage);
+
+
+    /* =========================
+       X / TWITTER
+    ========================= */
+
+    document.getElementById("twitterShare")
+        .addEventListener("click", shareResultImage);
+
+
+    /* =========================
+       INSTAGRAM
+    ========================= */
+
+    document.getElementById("instagramShare")
+        .addEventListener("click", shareResultImage);
+
+
+    /* =========================
+       EMAIL
+    ========================= */
+
+    document.getElementById("emailShare")
+        .addEventListener("click", shareResultImage);
+
+
 });
-</script>
 
+
+</script>
 <script>
   // Get the button
   const backToTop = document.getElementById("backToTop");
